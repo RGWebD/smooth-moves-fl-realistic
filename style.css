@@ -4,7 +4,7 @@
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{font:500 1.125rem/1.5 var(--b);color:var(--navy);background:var(--blue);overflow-x:clip;-webkit-font-smoothing:antialiased}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}.solid-section :focus-visible,.card :focus-visible{outline-color:var(--blue)}.skip{position:fixed;left:12px;top:-80px;background:#fff;padding:12px 18px;z-index:99}.skip:focus{top:12px}
 h1,h2,h3{font:italic 800 1rem/.98 var(--h);text-wrap:balance;letter-spacing:-.005em}h1{font-size:clamp(2.4rem,4.35vw,5.6rem)}h1 span{display:block}h2{font-size:clamp(2.35rem,4.7vw,5.2rem)}h3{font-size:1.7rem}p{text-wrap:pretty}
-.world{position:fixed;inset:0;height:100lvh;z-index:0;background:var(--blue)}.world canvas,.poster{position:absolute;inset:0;width:100%;height:100%}.poster{object-fit:cover}.world canvas{opacity:0;transition:opacity .5s}.world.on canvas{opacity:1}
+.world{position:fixed;inset:0;height:100lvh;z-index:0;background:var(--blue)}.world canvas,.poster{position:absolute;inset:0;width:100%;height:100%}.poster{object-fit:cover}.world canvas,.wait{opacity:0;transition:opacity .5s}.wait{transition-duration:.3s}.world.stand .wait{opacity:1}.world.on canvas{opacity:1}
 main{position:relative;z-index:1}.shot{height:230vh}#start{height:150vh}#pack{height:240vh}#load,#arrive{height:290vh}.road{height:190vh}#plan{height:135vh}#home{height:190vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:96px var(--pad) 40px}.say{max-width:min(37vw,620px)}.say>*+*{margin-top:20px}.say p{font-size:clamp(1.125rem,1.35vw,1.4rem);line-height:1.42;max-width:31em}.lite{color:#fff}
 .tr .pin{align-items:flex-start;justify-content:flex-end;padding-top:clamp(92px,12vh,130px)}.tr .say{width:43.5vw;max-width:43.5vw}.road .pin{align-items:flex-start;padding-top:clamp(92px,12vh,130px)}.road .say{margin-left:24vw;max-width:64vw}.road h2{font-size:clamp(2.6rem,5.4vw,6.2rem)}#pack .say{max-width:32vw}#pack h2{font-size:clamp(2.35rem,4.4vw,5rem)}
@@ -37,7 +37,7 @@ html:not(.js) .shot,.flat .shot{height:auto}html:not(.js) .pin,.flat .pin{positi
 
 .flat #home,html:not(.js) #home{background:#0e173d}
 /* until the 3D is running, the yellow scenes carry their own color */
-body:not(:has(.world.on)) :is(#pack,#arrive){background:var(--sun)}
+body:not(:has(.world.on,.world.stand)) :is(#pack,#arrive){background:var(--sun)}
 /* the scene behind these words is drawn on the canvas: marks it as a picture background (real contrast is checked from pixels) */
 #pack .say,#arrive .say{background-image:linear-gradient(transparent,transparent)}
 .flat :is(#pack,#arrive) .say,html:not(.js) :is(#pack,#arrive) .say{background-image:none}
